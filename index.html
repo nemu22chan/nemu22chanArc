@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Prompt Archive — {ㄴㅔㅁちゃん}</title>
   <style>
     :root {
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-subtle: #f0f2f8;
-      --text: #1c202a;
-      --text-muted: #5c6578;
-      --border: #e1e5ef;
-      --accent: #6c7ee1; /* Periwinkle blue */
-      --accent-hover: #5668ce;
-      --accent-soft: #edf0fc;
-      --success: #16a34a;
-      --shadow: 0 8px 24px rgba(28, 32, 42, 0.06);
+      --bg: #0f1629;            /* Deep navy background */
+      --surface: #172038;       /* Card & header navy */
+      --surface-subtle: #11182c;/* Prompt box inner navy */
+      --text: #eef2ff;          /* Soft crisp white-blue */
+      --text-muted: #9aa7c7;    /* Muted slate blue */
+      --border: #283556;        /* Subtle navy border */
+      --accent: #7f94f0;        /* Periwinkle blue accent */
+      --accent-hover: #96a8f5;
+      --accent-soft: rgba(127, 148, 240, 0.16);
+      --success: #22c55e;
+      --shadow: 0 10px 28px rgba(4, 8, 20, 0.45);
       --radius: 16px;
     }
 
@@ -27,7 +27,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Hiragino Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -41,7 +41,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(15, 22, 41, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -79,8 +79,9 @@
       gap: 6px;
       font-size: 0.85rem;
       font-weight: 600;
-      color: var(--accent);
+      color: #b7c5ff;
       background: var(--accent-soft);
+      border: 1px solid rgba(127, 148, 240, 0.28);
       padding: 4px 10px;
       border-radius: 999px;
       text-decoration: none;
@@ -88,7 +89,7 @@
     }
 
     .distributor-badge:hover {
-      background: #e1e6fa;
+      background: rgba(127, 148, 240, 0.26);
       transform: translateY(-1px);
     }
 
@@ -112,7 +113,7 @@
 
     .home-link:hover {
       border-color: var(--accent);
-      color: var(--accent);
+      color: #fff;
     }
 
     /* Language Switcher */
@@ -137,9 +138,9 @@
     }
 
     .lang-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      background: var(--accent);
+      color: #0d1323;
+      box-shadow: 0 2px 8px rgba(127, 148, 240, 0.3);
     }
 
     /* Main Container */
@@ -160,6 +161,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 8px;
+      color: #f4f6ff;
     }
 
     .hero p {
@@ -192,7 +194,7 @@
 
     .card-image-wrap {
       position: relative;
-      background: #141720;
+      background: #0b101e;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -217,8 +219,9 @@
       position: absolute;
       bottom: 12px;
       right: 12px;
-      background: rgba(20, 23, 32, 0.72);
-      color: #fff;
+      background: rgba(11, 16, 30, 0.78);
+      color: #eef2ff;
+      border: 1px solid rgba(154, 167, 199, 0.25);
       font-size: 0.75rem;
       font-weight: 500;
       padding: 4px 10px;
@@ -244,8 +247,9 @@
     .category-tag {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--accent);
+      color: #b7c5ff;
       background: var(--accent-soft);
+      border: 1px solid rgba(127, 148, 240, 0.25);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -254,6 +258,7 @@
       font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
+      color: #f4f6ff;
     }
 
     .card-desc {
@@ -269,7 +274,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85rem;
       line-height: 1.55;
-      color: #242938;
+      color: #dbe3ff;
       white-space: pre-wrap;
       word-break: break-word;
       max-height: 260px;
@@ -289,12 +294,12 @@
       align-items: center;
       gap: 8px;
       background: var(--accent);
-      color: #fff;
+      color: #0d1323;
       border: none;
       border-radius: 10px;
       padding: 10px 18px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.1s ease;
     }
@@ -309,12 +314,13 @@
 
     .copy-btn.copied {
       background: var(--success);
+      color: #062111;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      background: var(--surface);
+      background: #121a30;
       padding: 24px 20px;
       text-align: center;
       font-size: 0.85rem;
@@ -322,7 +328,7 @@
     }
 
     footer a {
-      color: var(--accent);
+      color: #b7c5ff;
       text-decoration: none;
       font-weight: 600;
     }
@@ -345,17 +351,17 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: #1c202a;
-      color: #fff;
+      background: #e6ebff;
+      color: #0f1629;
       padding: 10px 20px;
       border-radius: 999px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 200;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .toast.show {
@@ -367,7 +373,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(15, 18, 25, 0.88);
+      background: rgba(8, 12, 24, 0.92);
       display: none;
       align-items: center;
       justify-content: center;
@@ -383,15 +389,15 @@
       max-width: 100%;
       max-height: 90vh;
       border-radius: 10px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
     }
 
     .lightbox-close {
       position: absolute;
       top: 20px;
       right: 24px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      color: #eef2ff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
       padding: 8px 16px;
@@ -401,7 +407,7 @@
     }
 
     .lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.24);
     }
   </style>
 </head>
@@ -417,10 +423,11 @@
       </div>
       <div class="header-controls">
         <!-- 나중에 개인 사이트 주소를 연결할 때 href="#" 부분을 수정하세요 -->
-        <a href="#" class="home-link" data-i18n="personalSite">개인 사이트 (준비 중)</a>
+        <a href="#" class="home-link" data-i18n="personalSite">個人サイト (準備中)</a>
+        <!-- 일-한-영 순서 -->
         <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
           <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
       </div>
@@ -429,8 +436,8 @@
 
   <main>
     <section class="hero">
-      <h1 data-i18n="heroTitle">프롬프트 공유 아카이브</h1>
-      <p data-i18n="heroSubtitle">버튼 한 번으로 원문 프롬프트를 복사하고 예시 이미지를 크게 확인할 수 있습니다. (언어 전환 시 설명만 번역됩니다.)</p>
+      <h1 data-i18n="heroTitle">プロンプト共有アーカイブ</h1>
+      <p data-i18n="heroSubtitle">ワンクリックで原文プロンプトをコピーし、サンプル画像を拡大確認できます。(言語切替は説明文のみ翻訳されます。)</p>
     </section>
 
     <section class="prompt-grid" id="promptGrid"></section>
@@ -438,37 +445,25 @@
 
   <footer>
     <div>
-      <span data-i18n="creditLabel">배포자</span>:
+      <span data-i18n="creditLabel">配布</span>:
       <a href="https://x.com/Nemslp22" target="_blank" rel="noopener noreferrer">{ㄴㅔㅁちゃん} (X @Nemslp22)</a>
     </div>
     <div class="footer-links">
       <!-- 나중에 개인 사이트 주소를 연결할 때 href="#" 부분을 수정하세요 -->
-      <a href="#" data-i18n="personalSite">개인 사이트 (준비 중)</a>
+      <a href="#" data-i18n="personalSite">個人サイト (準備中)</a>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <button type="button" id="lightboxClose" class="lightbox-close" data-i18n="closeBtn">닫기 (ESC)</button>
+    <button type="button" id="lightboxClose" class="lightbox-close" data-i18n="closeBtn">閉じる (ESC)</button>
     <img id="lightboxImg" src="" alt="" />
   </div>
 
   <script>
     // UI 번역 텍스트 (프롬프트 원문은 번역되지 않습니다)
     const i18n = {
-      ko: {
-        siteTitle: "Prompt Archive",
-        personalSite: "개인 사이트 (준비 중)",
-        heroTitle: "프롬프트 공유 아카이브",
-        heroSubtitle: "버튼 한 번으로 원문 프롬프트를 복사하고 예시 이미지를 크게 확인할 수 있습니다. (언어 전환 시 설명만 번역됩니다.)",
-        copyBtn: "프롬프트 복사",
-        copiedBtn: "복사 완료!",
-        toastCopied: "프롬프트가 클립보드에 복사되었습니다.",
-        zoomHint: "클릭하여 확대",
-        creditLabel: "배포자",
-        closeBtn: "닫기 (ESC)"
-      },
       ja: {
         siteTitle: "Prompt Archive",
         personalSite: "個人サイト (準備中)",
@@ -480,6 +475,18 @@
         zoomHint: "クリックして拡大",
         creditLabel: "配布",
         closeBtn: "閉じる (ESC)"
+      },
+      ko: {
+        siteTitle: "Prompt Archive",
+        personalSite: "개인 사이트 (준비 중)",
+        heroTitle: "프롬프트 공유 아카이브",
+        heroSubtitle: "버튼 한 번으로 원문 프롬프트를 복사하고 예시 이미지를 크게 확인할 수 있습니다. (언어 전환 시 설명만 번역됩니다.)",
+        copyBtn: "프롬프트 복사",
+        copiedBtn: "복사 완료!",
+        toastCopied: "프롬프트가 클립보드에 복사되었습니다.",
+        zoomHint: "클릭하여 확대",
+        creditLabel: "배포자",
+        closeBtn: "닫기 (ESC)"
       },
       en: {
         siteTitle: "Prompt Archive",
@@ -502,18 +509,18 @@
         // index.html과 같은 폴더에 아래 이미지 파일을 두거나, 외부 이미지 URL로 교체하세요.
         image: "NAI_20261219_172241_2974327743_1.png",
         category: {
-          ko: "고딕 느와르",
           ja: "ゴシック・ノワール",
+          ko: "고딕 느와르",
           en: "Gothic Noir"
         },
         title: {
-          ko: "달빛 옥상 · 어쌔신",
           ja: "月光の屋上・アサシン",
+          ko: "달빛 옥상 · 어쌔신",
           en: "Moonlit Rooftop · Assassin"
         },
         description: {
-          ko: "거대한 보름달과 고딕 첨탑, 헬기 서치라이트가 어우러진 몽환적이고 서늘한 느와르 구도입니다. (NovelAI 가중치 형식)",
           ja: "巨大な満月とゴシックの尖塔、ヘリのサーチライトが織りなす幻想的で冷ややかなノワール構図です。(NovelAI 重み付け形式)",
+          ko: "거대한 보름달과 고딕 첨탑, 헬기 서치라이트가 어우러진 몽환적이고 서늘한 느와르 구도입니다. (NovelAI 가중치 형식)",
           en: "A cool-toned gothic noir rooftop composition featuring a full moon, cathedral spires, and distant helicopter searchlights. (NovelAI weighted syntax)"
         },
         // 프롬프트 원문 (언어를 바꿔도 절대 변하지 않습니다)
@@ -537,8 +544,9 @@ slightly low-angle view, blurred foreground railing, atmospheric depth, cinemati
       }
     ];
 
-    let currentLang = localStorage.getItem("promptArchiveLang") || "ko";
-    if (!i18n[currentLang]) currentLang = "ko";
+    // 기본 언어를 일본어(ja)로 설정
+    let currentLang = localStorage.getItem("promptArchiveLang") || "ja";
+    if (!i18n[currentLang]) currentLang = "ja";
 
     const promptGrid = document.getElementById("promptGrid");
     const toast = document.getElementById("toast");
@@ -625,9 +633,9 @@ slightly low-angle view, blurred foreground railing, atmospheric depth, cinemati
       });
 
       promptGrid.innerHTML = promptsData.map((item) => {
-        const title = item.title[currentLang] || item.title.ko;
-        const category = item.category[currentLang] || item.category.ko;
-        const desc = item.description[currentLang] || item.description.ko;
+        const title = item.title[currentLang] || item.title.ja;
+        const category = item.category[currentLang] || item.category.ja;
+        const desc = item.description[currentLang] || item.description.ja;
         return `
           <article class="prompt-card">
             <div class="card-image-wrap" data-src="${escapeHtml(item.image)}" data-alt="${escapeHtml(title)}">
